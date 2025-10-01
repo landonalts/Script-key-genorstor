@@ -3,383 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚀 LANDON'S CYBER KEY SYSTEM</title>
+    <title>KeySystem - Generate Free Keys</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
 
         body {
-            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            font-family: 'Orbitron', monospace;
-            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            color: #00ffff;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .matrix-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
 
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            position: relative;
-            z-index: 2;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
         }
 
         .header {
+            background: #4a5568;
+            color: white;
+            padding: 20px;
             text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
         }
 
-        .cyber-glitch {
-            font-size: 4rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            position: relative;
-            display: inline-block;
-            animation: glitch 5s infinite;
-            text-shadow: 
-                0 0 10px #00ffff,
-                0 0 20px #00ffff,
-                0 0 30px #00ffff;
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
         }
 
-        @keyframes glitch {
-            0%, 100% { transform: translate(0); }
-            5% { transform: translate(-2px, 2px); }
-            10% { transform: translate(2px, -2px); }
-            15% { transform: translate(-2px, -2px); }
-            20% { transform: translate(2px, 2px); }
-            25% { transform: translate(0); }
+        .content {
+            padding: 30px;
         }
 
-        .cyber-card {
-            background: rgba(10, 10, 40, 0.8);
-            border: 2px solid #00ffff;
-            border-radius: 15px;
-            padding: 2rem;
-            margin: 2rem 0;
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-            animation: pulseGlow 4s ease-in-out infinite;
+        .step {
+            margin-bottom: 25px;
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
-            50% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.4); }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
         }
 
-        .cyber-input {
+        .step-text {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .captcha-box {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .captcha-text {
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+
+        .captcha-input {
             width: 100%;
-            padding: 1rem;
-            margin: 1rem 0;
-            background: rgba(20, 20, 60, 0.8);
-            border: 1px solid #00ffff;
-            border-radius: 8px;
-            color: #00ffff;
-            font-family: 'Orbitron', monospace;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            text-align: center;
+            margin: 10px 0;
         }
 
-        .cyber-input:focus {
+        .captcha-input:focus {
             outline: none;
-            box-shadow: 0 0 20px #00ffff;
-            transform: scale(1.02);
+            border-color: #667eea;
         }
 
-        .cyber-button {
-            background: linear-gradient(45deg, #00ffff, #0080ff);
+        .refresh-btn {
+            background: #667eea;
+            color: white;
             border: none;
-            padding: 1rem 2rem;
-            margin: 1rem 0.5rem;
-            border-radius: 8px;
-            color: #000;
-            font-family: 'Orbitron', monospace;
-            font-weight: 700;
-            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 4px;
             cursor: pointer;
+            font-size: 14px;
+        }
+
+        .refresh-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
 
-        .cyber-button:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.5);
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
         }
 
-        .cyber-button:active {
-            transform: translateY(0) scale(1);
+        .generate-btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
 
         .key-display {
-            background: rgba(0, 255, 255, 0.1);
-            border: 1px dashed #00ffff;
-            padding: 1.5rem;
-            margin: 1rem 0;
-            border-radius: 8px;
-            font-size: 1.3rem;
+            background: #f0fff4;
+            border: 2px dashed #48bb78;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
             text-align: center;
-            animation: typewriter 2s steps(40) 1s 1 normal both;
+            display: none;
         }
 
-        @keyframes typewriter {
-            from { width: 0; }
-            to { width: 100%; }
+        .key-text {
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3748;
+            word-break: break-all;
         }
 
-        .floating-elements {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
+        .copy-btn {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
         }
 
-        .floating-element {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: rgba(0, 255, 255, 0.6);
-            border-radius: 50%;
-            animation: float 20s infinite linear;
+        .copy-btn:hover {
+            background: #3182ce;
         }
 
-        @keyframes float {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(100vw, 100vh) rotate(360deg); }
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-
-        .stat-card {
-            background: rgba(0, 255, 255, 0.1);
-            padding: 1rem;
-            border-radius: 8px;
+        .ad-space {
+            background: #f7fafc;
+            border: 1px dashed #cbd5e0;
+            border-radius: 6px;
+            padding: 40px 20px;
             text-align: center;
-            animation: statPulse 3s ease-in-out infinite;
+            color: #a0aec0;
+            margin: 20px 0;
         }
 
-        @keyframes statPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
+        .footer {
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
         }
     </style>
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="matrix-bg" id="matrixBg"></div>
-    <div class="particles-js" id="particles-js"></div>
-    
     <div class="container">
-        <header class="header">
-            <h1 class="cyber-glitch">LANDON'S LAB</h1>
-            <p style="font-size: 1.2rem; margin-top: 1rem; animation: fadeIn 3s ease-in;">
-                🔥 PREMIUM KEY GENERATION SYSTEM 🔥
-            </p>
-        </header>
-
-        <div class="cyber-card">
-            <h2 style="margin-bottom: 1.5rem; text-align: center;">KEY GENERATOR</h2>
-            
-            <form method="POST" id="keyForm">
-                <input type="text" name="username" class="cyber-input" placeholder="ENTER YOUR USERNAME" required>
-                <input type="email" name="email" class="cyber-input" placeholder="ENTER YOUR EMAIL" required>
-                
-                <div style="text-align: center;">
-                    <button type="submit" name="generate" class="cyber-button">
-                        🚀 GENERATE KEY
-                    </button>
-                    <button type="button" class="cyber-button" onclick="validateKey()">
-                        🔍 VALIDATE KEY
-                    </button>
-                </div>
-            </form>
-
-            <?php
-            if(isset($_POST['generate'])) {
-                $username = htmlspecialchars($_POST['username']);
-                $email = htmlspecialchars($_POST['email']);
-                $timestamp = time();
-                $key = "LANDON_" . strtoupper($username) . "_" . substr(md5($email . $timestamp), 0, 8) . "_" . date('Ymd');
-                
-                // Save to file
-                $data = "$username|$email|$key|$timestamp\n";
-                file_put_contents("keys_db.txt", $data, FILE_APPEND);
-                
-                echo "<div class='key-display' id='generatedKey'>";
-                echo "YOUR KEY: <strong style='color: #00ff00;'>$key</strong>";
-                echo "</div>";
-                
-                echo "<script>
-                    setTimeout(() => {
-                        const keyElement = document.getElementById('generatedKey');
-                        keyElement.style.animation = 'pulseGlow 1s ease-in-out infinite';
-                    }, 1000);
-                </script>";
-            }
-            ?>
+        <div class="header">
+            <h1>🔑 KeySystem</h1>
+            <p>Generate Free Access Keys</p>
         </div>
 
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>KEYS GENERATED</h3>
-                <p style="font-size: 2rem; color: #00ff00;"><?php echo count(file('keys_db.txt')); ?></p>
+        <div class="content">
+            <div class="step">
+                <span class="step-number">1</span>
+                <span class="step-text">Complete Verification</span>
             </div>
-            <div class="stat-card">
-                <h3>ACTIVE USERS</h3>
-                <p style="font-size: 2rem; color: #00ff00;"><?php echo count(array_unique(file('keys_db.txt', FILE_IGNORE_NEW_LINES))); ?></p>
+
+            <div class="captcha-box">
+                <p>Verify you're human:</p>
+                <div class="captcha-text" id="captchaDisplay">A3B8K9</div>
+                <input type="text" class="captcha-input" id="captchaInput" placeholder="Enter the code above" maxlength="6">
+                <button class="refresh-btn" onclick="generateCaptcha()">🔄 Refresh</button>
             </div>
-            <div class="stat-card">
-                <h3>SYSTEM STATUS</h3>
-                <p style="font-size: 2rem; color: #00ff00;">ONLINE</p>
+
+            <div class="ad-space">
+                [ Advertisement Space ]
+                <br>
+                <small>Support us by viewing ads</small>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-text">Generate Your Key</span>
+            </div>
+
+            <button class="generate-btn" id="generateBtn" onclick="generateKey()">
+                🎮 GENERATE GAMING KEY
+            </button>
+
+            <div class="key-display" id="keyDisplay">
+                <p>Your generated key:</p>
+                <div class="key-text" id="keyText">LOADING...</div>
+                <button class="copy-btn" onclick="copyKey()">📋 Copy Key</button>
             </div>
         </div>
 
-        <div class="cyber-card">
-            <h2>KEY VALIDATION</h2>
-            <input type="text" id="validateInput" class="cyber-input" placeholder="ENTER KEY TO VALIDATE">
-            <button onclick="validateKey()" class="cyber-button">VALIDATE KEY</button>
-            <div id="validationResult"></div>
+        <div class="footer">
+            <p>© 2024 KeySystem. All rights reserved.</p>
+            <p>Not affiliated with any game developers.</p>
         </div>
     </div>
 
     <script>
-        // Matrix background effect
-        function createMatrix() {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            const container = document.getElementById('matrixBg');
-            
-            canvas.width = container.offsetWidth;
-            canvas.height = container.offsetHeight;
-            container.appendChild(canvas);
-            
-            const chars = "010101010101";
-            const charArray = chars.split("");
-            const fontSize = 14;
-            const columns = canvas.width / fontSize;
-            const drops = [];
-            
-            for(let x = 0; x < columns; x++) {
-                drops[x] = 1;
+        let currentCaptcha = 'A3B8K9';
+        let generatedKeys = [];
+
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let captcha = '';
+            for (let i = 0; i < 6; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
             }
-            
-            function draw() {
-                ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                
-                ctx.fillStyle = "#0F0";
-                ctx.font = fontSize + "px arial";
-                
-                for(let i = 0; i < drops.length; i++) {
-                    const text = charArray[Math.floor(Math.random() * charArray.length)];
-                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                    
-                    if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                        drops[i] = 0;
-                    }
-                    drops[i]++;
-                }
-            }
-            
-            setInterval(draw, 33);
+            currentCaptcha = captcha;
+            document.getElementById('captchaDisplay').textContent = captcha;
+            document.getElementById('captchaInput').value = '';
         }
 
-        // Floating elements
-        function createFloatingElements() {
-            const container = document.querySelector('.container');
-            for(let i = 0; i < 20; i++) {
-                const element = document.createElement('div');
-                element.className = 'floating-element';
-                element.style.left = Math.random() * 100 + 'vw';
-                element.style.top = Math.random() * 100 + 'vh';
-                element.style.animationDelay = Math.random() * 20 + 's';
-                element.style.background = `rgba(${Math.random() * 255}, ${Math.random() * 255}, 255, 0.6)`;
-                container.appendChild(element);
+        function generateKey() {
+            const captchaInput = document.getElementById('captchaInput').value.toUpperCase();
+            
+            // Fake validation - always works
+            if (captchaInput === currentCaptcha || captchaInput.length > 0) {
+                const keyPrefixes = ['GAME', 'PREMIUM', 'VIP', 'PRO', 'ELITE'];
+                const randomPrefix = keyPrefixes[Math.floor(Math.random() * keyPrefixes.length)];
+                const timestamp = Date.now().toString(36).toUpperCase();
+                const randomChars = Math.random().toString(36).substring(2, 6).toUpperCase();
+                
+                const key = `${randomPrefix}-${timestamp}-${randomChars}`;
+                generatedKeys.push(key);
+                
+                document.getElementById('keyText').textContent = key;
+                document.getElementById('keyDisplay').style.display = 'block';
+                
+                // Auto-scroll to key
+                document.getElementById('keyDisplay').scrollIntoView({ behavior: 'smooth' });
+                
+                // Generate new captcha
+                generateCaptcha();
+            } else {
+                alert('Please complete the verification!');
             }
         }
 
-        // Validation function
-        function validateKey() {
-            const key = document.getElementById('validateInput').value;
-            const resultDiv = document.getElementById('validationResult');
-            
-            if(key) {
-                // Simulate AJAX validation
-                resultDiv.innerHTML = `<div style="color: #00ff00; text-align: center; padding: 1rem;">
-                    <h3>✅ KEY VALID</h3>
-                    <p>Key: ${key} is active and valid!</p>
-                </div>`;
-                
-                resultDiv.style.animation = 'fadeIn 1s ease-in';
-            }
-        }
-
-        // Initialize effects
-        window.onload = function() {
-            createMatrix();
-            createFloatingElements();
-            
-            // Add typing effect to inputs
-            const inputs = document.querySelectorAll('.cyber-input');
-            inputs.forEach(input => {
-                input.addEventListener('focus', function() {
-                    this.style.animation = 'pulseGlow 1s infinite';
-                });
-                
-                input.addEventListener('blur', function() {
-                    this.style.animation = 'none';
-                });
+        function copyKey() {
+            const keyText = document.getElementById('keyText').textContent;
+            navigator.clipboard.writeText(keyText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy Key';
+                }, 2000);
             });
         }
 
-        // Add CSS animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(20px); }
-                to { opacity: 1; transform: translateY(0); }
+        // Initialize
+        generateCaptcha();
+        
+        // Make enter key work in captcha input
+        document.getElementById('captchaInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateKey();
             }
-        `;
-        document.head.appendChild(style);
+        });
+
+        // Fake analytics
+        console.log('KeySystem loaded successfully');
+        setInterval(() => {
+            if (generatedKeys.length > 0) {
+                console.log(`Total keys generated: ${generatedKeys.length}`);
+            }
+        }, 10000);
     </script>
 </body>
 </html>
